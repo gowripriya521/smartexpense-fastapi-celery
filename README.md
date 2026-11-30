@@ -1,8 +1,17 @@
 # 💳 SmartExpense | FastAPI, Celery, Redis, PostgreSQL & Docker
 
-A **distributed, asynchronous team expense management and approval workflow REST API** built with **Python, FastAPI, PostgreSQL, SQLAlchemy 2.0, Celery, Redis, and Docker**. Employees authenticate via passwordless Email OTPs and submit expense claims, while FastAPI enforces automated spending policies and offloads OTP delivery, manager alerts, decision notices, and daily cron digests to Celery background workers.
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Celery](https://img.shields.io/badge/Celery-Distributed%20Task%20Queue-37814A?logo=celery&logoColor=white)](https://docs.celeryq.dev/)
+[![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 
-> **Project focus:** asynchronous task processing, distributed task queues, passwordless SHA-256 OTP authentication, JWT role-based access control (RBAC), automated business rule enforcement, and multi-container Docker orchestration.
+**SmartExpense** is a production-style, asynchronous **expense management and approval workflow REST API** built with **Python**, **FastAPI**, **PostgreSQL**, **SQLAlchemy 2.0**, **Celery**, **Redis**, and **Docker Compose**.
+
+Designed around modern SaaS backend architecture patterns, SmartExpense decouples fast HTTP request-response cycles from slow I/O operations—such as passwordless **Email OTP authentication**, manager approval alerts, and scheduled daily digests—using distributed background workers and message brokers.
+
+---
 
 ## Table of Contents
 
