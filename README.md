@@ -12,7 +12,7 @@
 Designed around modern SaaS backend architecture patterns, SmartExpense decouples fast HTTP request-response cycles from slow I/O operations—such as passwordless **Email OTP authentication**, manager approval alerts, and scheduled daily digests—using distributed background workers and message brokers.
 
 ---
-
+              
 ## Table of Contents
 
 - [Overview](#overview)
