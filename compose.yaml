@@ -1,0 +1,201 @@
+# services:
+#   db:
+#     image: postgres:18
+#     container_name: postgres_db
+#     restart: always
+#     environment:
+#       POSTGRES_USER: postgres
+#       POSTGRES_PASSWORD: Admin123
+#       POSTGRES_DB: my_costume_database
+#     ports:
+#       - "5435:5432"
+#     volumes:
+#       - postgres_data:/var/lib/postgresql
+#     shm_size: 128mb
+#     healthcheck:
+#       test: ["CMD-SHELL", "pg_isready -U postgres -d my_costume_database"]
+#       interval: 5s
+#       timeout: 5s
+#       retries: 10
+
+#   pgadmin:
+#     image: dpage/pgadmin4:latest
+#     container_name: pgadmin
+#     restart: unless-stopped
+#     environment:
+#       PGADMIN_DEFAULT_EMAIL: admin@example.com
+#       PGADMIN_DEFAULT_PASSWORD: admin123
+#     ports:
+#       - "5050:80"
+#     volumes:
+#       - pgadmin_data:/var/lib/pgadmin
+
+#   redis:
+#     image: redis:7-alpine
+#     container_name: redis_broker
+#     restart: always
+#     ports:
+#       - "6379:6379"
+#     healthcheck:
+#       test: ["CMD", "redis-cli", "ping"]
+#       interval: 5s
+#       timeout: 3s
+#       retries: 5
+
+#   mailpit:
+#     image: axllent/mailpit:latest
+#     container_name: mailpit_smtp
+#     restart: always
+#     ports:
+#       - "1025:1025"
+#       - "8025:8025"
+#   api:
+#     build: .
+#     command: ["uvicorn", "app_backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+#     volumes:
+#       - .:/app
+#     ports:
+#       - "8000:8000"
+#     # ... rest of your config
+
+#   celery_worker:
+#     build: .
+#     command: ["celery", "-A", "CeleryLayer.tasks.celery_app", "worker", "--loglevel=info"]
+#     volumes:
+#       - .:/app
+#     # ... rest of your config
+#   api:
+#     build:
+#       context: .
+#       dockerfile: app_backend/dockerfile
+#     container_name: fastapi_api
+#     command: uvicorn app_backend.main:app --host 0.0.0.0 --port 8000 --reload ```[cite:10]
+#     # command: uvicorn app_backend.main:app --host 0.0.0.0 --port 8000 --reload
+#     volumes:
+#       - .:/app
+#     ports:
+#       - "8000:8000"
+#     environment:
+#       - DATABASE_URL=postgresql+psycopg://smartuser:smartpassword@db:5432/smartexpense
+#       - REDIS_URL=redis://redis:6379/0
+#       - REDIS_URL=redis://redis:6379/0
+#       - SMTP_HOST=mailpit
+#       - SMTP_PORT=1025
+#       - JWT_SECRET=change-this-secret-in-production
+#     depends_on:
+#       db:
+#         condition: service_healthy
+#       redis:
+#         condition: service_healthy
+
+#   worker:
+#     build:
+#       context: .
+#       dockerfile: app_backend/dockerfile.celery
+#     container_name: celery_worker
+#     command: celery -A CeleryLayer.config.celery_app worker --beat --loglevel=info
+#     volumes:
+#       - .:/app
+#     environment:
+#       - DATABASE_URL=postgresql+psycopg://smartuser:smartpassword@db:5432/smartexpense
+#       - REDIS_URL=redis://redis:6379/0
+#       - SMTP_HOST=mailpit
+#       - SMTP_PORT=1025
+#     depends_on:
+#       - db
+#       - redis
+
+# volumes:
+#   postgres_data:
+#   pgadmin_data:
+
+services:
+  db:
+    image: postgres:16-alpine   # <--- Change from postgres:18 to postgres:16-alpine
+    environment:
+      POSTGRES_USER: smartuser
+      POSTGRES_PASSWORD: smartpassword
+      POSTGRES_DB: smartexpense
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartuser -d smartexpense"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  api:
+    build:
+      context: .
+      dockerfile: app_backend/dockerfile
+    command: ["uvicorn", "app_backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+psycopg://smartuser:smartpassword@db:5432/smartexpense
+      - REDIS_URL=redis://redis:6379/0
+      - SMTP_HOST=mailpit
+      - SMTP_PORT=1025
+      - JWT_SECRET=change-this-secret-in-production
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery_worker:
+    build:
+      context: .
+      dockerfile: app_backend/dockerfile.celery
+    command: ["celery", "-A", "CeleryLayer.tasks.celery_app", "worker", "--loglevel=info"]
+    volumes:
+      - .:/app
+    environment:
+      - DATABASE_URL=postgresql+psycopg://smartuser:smartpassword@db:5432/smartexpense
+      - REDIS_URL=redis://redis:6379/0
+      - SMTP_HOST=mailpit
+      - SMTP_PORT=1025
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+
+volumes:
+  postgres_data:
+# ```[cite: 1, 10]
+
+# ### How to Run It:
+# 1. Save this updated code into your `compose.yaml` file.
+# 2. Since PostgreSQL 18 requires a clean volume initialization when resetting, run the following in your terminal to clear old cached data and start fresh[cite: 10]:
+#    ```bash
+#    docker compose down -v
+#    docker compose up --build

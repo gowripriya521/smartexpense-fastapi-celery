@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir celery redis flower
+COPY . .
+CMD ["celery", "-A", "CeleryLayer.config.celery_app", "flower", "--port=5555"]
