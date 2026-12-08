@@ -78,3 +78,16 @@ class ExpenseRepository:
         self.session.commit()
         self.session.refresh(expense)
         return expense
+
+    def get_monthly_expense_sum(
+        self,
+        user_id: uuid.UUID,
+        start_of_month: datetime,
+    ) -> float:
+        statement = select(Expense).where(
+            Expense.user_id == user_id,
+            Expense.created_at >= start_of_month,
+            Expense.status != "REJECTED",
+        )
+        expenses = self.session.exec(statement).all()
+        return sum(float(exp.amount) for exp in expenses)
