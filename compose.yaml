@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_USER: smartuser
       POSTGRES_PASSWORD: smartpassword
-      POSTGRES_DB: smartexpense
+      POSTGRES_DB: smartexpense                            
     ports:
       - "5435:5432"
     volumes:
