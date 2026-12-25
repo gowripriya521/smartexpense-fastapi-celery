@@ -8,7 +8,7 @@
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
   
 **SmartExpense** is a production-style, asynchronous **expense management and approval workflow REST API** built with **Python**, **FastAPI**, **PostgreSQL**, **SQLAlchemy 2.0**, **Celery**, **Redis**, and **Docker Compose**.
- 
+  
 Designed around modern SaaS backend architecture patterns, SmartExpense decouples fast HTTP request-response cycles from slow I/O operations—such as passwordless **Email OTP authentication**, manager approval alerts, and scheduled daily digests—using distributed background workers and message brokers.
  
 ---  
